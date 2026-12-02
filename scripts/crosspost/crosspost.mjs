@@ -199,11 +199,15 @@ async function resolveImages(post, list) {
   const found = [];
   for (const img of list) {
     if (!img || !img.src || /^https?:/.test(img.src)) continue;
-    const rel = img.src.replace(/^\//, "");
+    let rel = img.src.replace(/^\//, "").split(/[?#]/)[0];
+    try { rel = decodeURIComponent(rel); } catch {} // the CMS writes "Verspätung" as "Versp%C3%A4tung"
     const candidates = [path.join(ROOT, "assets", rel), path.join(ROOT, "static", rel), path.join(path.dirname(post.file), rel)];
+    let hit = null;
     for (const c of candidates) {
-      try { await fs.access(c); found.push({ ...img, file: c }); break; } catch {}
+      try { await fs.access(c); hit = c; break; } catch {}
     }
+    if (hit) found.push({ ...img, file: hit });
+    else warn(`${path.relative(ROOT, post.file)}: image ${img.src} not found, posted without it.`);
   }
   return found;
 }

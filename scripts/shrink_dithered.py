@@ -10,6 +10,7 @@ converts them and rewrites the references in the generated pages.
 """
 import re
 import sys
+from urllib.parse import quote
 from pathlib import Path
 
 from PIL import Image
@@ -38,6 +39,7 @@ for f in public.rglob("*_hu_*.png"):
     after += target.stat().st_size
     f.unlink()
     renamed[f.name] = target.name
+    renamed[quote(f.name)] = quote(target.name)  # pages write names with umlauts URL-encoded
 
 if renamed:
     pattern = re.compile("|".join(re.escape(k) for k in renamed))
