@@ -3,7 +3,7 @@
 {{- range (where site.RegularPages "Section" "in" (slice "notes" "posts")).ByDate.Reverse -}}
   {{- $p := . -}}
   {{- range findRESubmatch `!\[([^\]]*)\]\((/uploads/[^)\s]+\.(?:jpe?g|png|webp|JPE?G|PNG|WEBP))\)` .RawContent -}}
-    {{- $out = $out | append (dict "alt" (index . 1) "src" (index . 2) "page" $p "year" ($p.Date.Format "2006")) -}}
+    {{- $out = $out | append (dict "alt" (index . 1) "src" (urls.Parse (index . 2)).Path "page" $p "year" ($p.Date.Format "2006")) -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

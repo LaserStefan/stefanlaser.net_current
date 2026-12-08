@@ -17,11 +17,6 @@ backend:
     deleteMedia: "Delete “{{path}}”"
 
 site_url: https://stefanlaser.net
-# uploaded files get plain names: "Verspätung BAHN.webp" becomes "verspatung-bahn.webp"
-media_libraries:
-  default:
-    config:
-      slugify_filename: true
 display_url: https://stefanlaser.net
 
 # Uploads go to assets/uploads so Hugo can resize and dither them.
@@ -33,6 +28,7 @@ media_libraries:
   default:
     config:
       max_file_size: 20000000
+      slugify_filename: true   # plain file names: "Verspätung BAHN.webp" becomes "verspatung-bahn.webp"
       transformations:
         raster_image:
           format: webp

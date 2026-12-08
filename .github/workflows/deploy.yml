@@ -55,6 +55,9 @@ jobs:
             hugo-gen-${{ hashFiles('layouts/_partials/img.html', 'data/site.yaml') }}-
             hugo-gen-
 
+      - name: Check the CMS configuration
+        run: pip install --quiet pyyaml && python3 scripts/check_cms_config.py
+
       - name: Publications from CV and ORCID
         run: |
           pip install --quiet pillow pyyaml
